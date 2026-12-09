@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Typeracer } from './typeracer/typeracer';
 
 @Component({
-  imports: [RouterOutlet],
+  imports:[Typeracer],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

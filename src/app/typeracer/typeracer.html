@@ -1,0 +1,130 @@
+<div class="container">
+
+  <h1>🏁 TypeRacer</h1>
+
+
+  <!-- ============================= -->
+  <!-- COUNTDOWN -->
+  <!-- ============================= -->
+
+  @if (countdown() > 0) {
+
+    <div class="countdown">
+      {{ countdown() }}
+    </div>
+
+  }
+
+
+  <!-- ============================= -->
+  <!-- GO -->
+  <!-- ============================= -->
+
+  @if (showGo()) {
+
+    <div class="countdown">
+      GO! 🏁
+    </div>
+
+  }
+
+
+  <!-- ============================= -->
+  <!-- STATS -->
+  <!-- ============================= -->
+
+  <div class="stats">
+
+    <div>
+      <span>Time</span>
+      <strong>{{ time() }}s</strong>
+    </div>
+
+
+    <div>
+      <span>WPM</span>
+      <strong>{{ wpm() }}</strong>
+    </div>
+
+
+    <div>
+      <span>Accuracy</span>
+      <strong>{{ accuracy() }}%</strong>
+    </div>
+
+  </div>
+
+
+  <!-- ============================= -->
+  <!-- TARGET TEXT -->
+  <!-- ============================= -->
+
+  <div class="text-box">
+
+   @for (char of text; track $index) {
+  <span
+    [class.correct]="$index < typedText().length && char === typedText()[$index]"
+    [class.wrong]="$index < typedText().length && char !== typedText()[$index]"
+  >{{ char }}</span>
+}
+
+  </div>
+
+
+  <!-- ============================= -->
+  <!-- TYPING AREA -->
+  <!-- ============================= -->
+
+  <textarea
+    placeholder="Start typing here..."
+    [value]="typedText()"
+    (input)="handleTyping($event)"
+    [disabled]="!isStarted() || finished()"
+  ></textarea>
+
+
+  <!-- ============================= -->
+  <!-- START BUTTON -->
+  <!-- ============================= -->
+
+  @if (!isStarted() && !finished() && countdown() === 0) {
+
+    <button (click)="newGame()">
+      Start
+    </button>
+
+  }
+
+
+  <!-- ============================= -->
+  <!-- RESULT -->
+  <!-- ============================= -->
+
+  @if (finished()) {
+
+    <div class="result">
+
+      <h2>🏆 Race Complete!</h2>
+
+      <p>
+        Time: {{ time() }} seconds
+      </p>
+
+      <p>
+        WPM: {{ wpm() }}
+      </p>
+
+      <p>
+        Accuracy: {{ accuracy() }}%
+      </p>
+
+
+      <button (click)="newGame()">
+        Race Again
+      </button>
+
+    </div>
+
+  }
+
+</div>
